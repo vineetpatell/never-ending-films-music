@@ -1,5 +1,11 @@
+
 import { AudioLines, Music2, Radio } from "lucide-react";
-import { SiApplemusic, SiSpotify, SiYoutube, SiYoutubemusic } from "react-icons/si";
+import {
+  SiApplemusic,
+  SiSpotify,
+  SiYoutube,
+  SiYoutubemusic,
+} from "react-icons/si";
 
 export const streamingPlatforms = [
   {
