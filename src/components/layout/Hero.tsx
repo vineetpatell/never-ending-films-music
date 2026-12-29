@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 import neverEndingFilmsMark from "@/assets/never-ending-films-mark.asset.json";
@@ -11,6 +11,16 @@ import neverEndingFilmsMark from "@/assets/never-ending-films-mark.asset.json";
  */
 export function Hero() {
   const [logoSrc, setLogoSrc] = useState<string | null>(neverEndingFilmsMark.url);
+  const logoRef = useRef<HTMLImageElement>(null);
+
+  // The remote mark can 404 before React hydrates, so onError alone misses it.
+  // Re-run the fallback chain whenever the src changes and it already failed.
+  useEffect(() => {
+    const img = logoRef.current;
+    if (logoSrc && img && img.complete && img.naturalWidth === 0) {
+      setLogoSrc(logoSrc === "/favicon.png" ? null : "/favicon.png");
+    }
+  }, [logoSrc]);
 
   return (
     <section className="hero wrap" id="top" aria-labelledby="hero-title">
@@ -51,6 +61,7 @@ export function Hero() {
           <div className="hero-mark-frame">
             {logoSrc ? (
               <img
+                ref={logoRef}
                 src={logoSrc}
                 alt="Never Ending Films official logo"
                 width={300}
