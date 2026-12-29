@@ -1,2 +1,3 @@
-2026/12/30-03:28:14.483 8fc Creating DB E:\tool\never-ending-films-music\.taste-skill\chrome-shots\Default\Local Storage\leveldb since it was missing.
-2026/12/30-03:28:14.506 8fc Delete type=3 #1
+2026/12/30-03:32:40.923 77a0 Recovering log #6
+2026/12/30-03:32:40.959 77a0 Delete type=0 #6
+2026/12/30-03:32:40.959 77a0 Delete type=3 #4

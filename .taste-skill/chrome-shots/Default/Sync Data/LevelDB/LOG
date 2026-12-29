@@ -1,2 +1,5 @@
-2026/12/30-03:28:14.413 e1fc Creating DB E:\tool\never-ending-films-music\.taste-skill\chrome-shots\Default\Sync Data\LevelDB since it was missing.
-2026/12/30-03:28:14.426 e1fc Delete type=3 #1
+2026/12/30-03:32:40.823 c5d8 Recovering log #6
+2026/12/30-03:32:40.823 c5d8 Level-0 table #8: started
+2026/12/30-03:32:40.823 c5d8 Level-0 table #8: 0 bytes OK
+2026/12/30-03:32:40.832 c5d8 Delete type=0 #6
+2026/12/30-03:32:40.832 c5d8 Delete type=3 #4

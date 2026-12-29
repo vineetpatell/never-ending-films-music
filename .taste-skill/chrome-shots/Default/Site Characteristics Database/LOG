@@ -1,2 +1,5 @@
-2026/12/30-03:28:14.441 e1fc Creating DB E:\tool\never-ending-films-music\.taste-skill\chrome-shots\Default\Site Characteristics Database since it was missing.
-2026/12/30-03:28:14.452 e1fc Delete type=3 #1
+2026/12/30-03:32:40.851 638c Recovering log #6
+2026/12/30-03:32:40.852 638c Level-0 table #8: started
+2026/12/30-03:32:40.855 638c Level-0 table #8: 162 bytes OK
+2026/12/30-03:32:40.866 638c Delete type=0 #6
+2026/12/30-03:32:40.866 638c Delete type=3 #4

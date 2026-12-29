@@ -1,2 +1,5 @@
-2026/12/30-03:28:14.656 e1fc Creating DB E:\tool\never-ending-films-music\.taste-skill\chrome-shots\Default\shared_proto_db since it was missing.
-2026/12/30-03:28:14.667 e1fc Delete type=3 #1
+2026/12/30-03:32:41.111 f278 Recovering log #6
+2026/12/30-03:32:41.112 f278 Level-0 table #8: started
+2026/12/30-03:32:41.114 f278 Level-0 table #8: 10642 bytes OK
+2026/12/30-03:32:41.123 f278 Delete type=0 #6
+2026/12/30-03:32:41.123 f278 Delete type=3 #4

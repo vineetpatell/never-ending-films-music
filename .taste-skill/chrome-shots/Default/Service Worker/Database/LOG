@@ -1,2 +1,5 @@
-2026/12/30-03:28:14.691 db10 Creating DB E:\tool\never-ending-films-music\.taste-skill\chrome-shots\Default\Service Worker\Database since it was missing.
-2026/12/30-03:28:14.709 db10 Delete type=3 #1
+2026/12/30-03:32:40.832 9648 Recovering log #6
+2026/12/30-03:32:40.832 9648 Level-0 table #8: started
+2026/12/30-03:32:40.835 9648 Level-0 table #8: 259 bytes OK
+2026/12/30-03:32:40.843 9648 Delete type=0 #6
+2026/12/30-03:32:40.843 9648 Delete type=3 #4
