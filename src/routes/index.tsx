@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
     pageSeo({
       title: "Never Ending Films | Music, Films & Stories",
       description:
-        "Stories that stay. Films that inspire. Discover music, films and releases from Never Ending Films.",
+        "You believe in us. We believe in you. Together, we create magic. Discover music, films and releases from Never Ending Films.",
       path: "/",
     }),
 });

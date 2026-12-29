@@ -18,7 +18,12 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { LocationSection } from "@/components/layout/LocationSection";
 import { pageSeo } from "@/lib/seo";
-import { NEVER_ENDING_FILMS_URL, NEVER_ENDING_SERVICES_URL } from "@/lib/site-config";
+import {
+  BRAND_TAGLINE,
+  NEVER_ENDING_FILMS_URL,
+  NEVER_ENDING_SERVICES_URL,
+  OFFICIAL_ADDRESS,
+} from "@/lib/site-config";
 
 export const Route = createFileRoute("/about")({
   component: AboutPage,

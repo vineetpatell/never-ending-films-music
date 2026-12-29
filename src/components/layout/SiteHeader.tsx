@@ -169,7 +169,7 @@ export function SiteHeader() {
               Listen now
               <ArrowUpRight aria-hidden="true" size={14} />
             </Link>
-            <p>Stories that stay. Films that inspire.</p>
+            <p>You believe in us. We believe in you. Together, we create magic.</p>
           </div>
         </div>
       )}

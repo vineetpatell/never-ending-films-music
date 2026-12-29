@@ -82,13 +82,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Never Ending Films | Music, Films & Stories" },
       {
         name: "description",
-        content: "Stories that stay. Films that inspire. Music and films from Never Ending Films.",
+        content:
+          "You believe in us. We believe in you. Together, we create magic. Music and films from Never Ending Films.",
       },
       { name: "author", content: "Never Ending Films" },
       { property: "og:title", content: "Never Ending Films | Music, Films & Stories" },
       {
         property: "og:description",
-        content: "Stories that stay. Films that inspire. Music and films from Never Ending Films.",
+        content:
+          "You believe in us. We believe in you. Together, we create magic. Music and films from Never Ending Films.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

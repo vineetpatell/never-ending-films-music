@@ -45,8 +45,8 @@ function ContactPage() {
             </>
           }
           description="Have a project, collaboration idea or simply want to connect? We'd love to hear from you."
-          imageSrc="/shiv-mein-sama-gaya.png"
-          imageAlt="Main Shiv Ka Shiv Mere official cover artwork by Never Ending Films"
+          imageSrc="/logo.png"
+          imageAlt="Never Ending Films logo"
           actions={
             <>
               <a className="btn btn-primary" href="#contact-info-heading">

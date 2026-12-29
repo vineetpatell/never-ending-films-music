@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 import neverEndingFilmsMark from "@/assets/never-ending-films-mark.asset.json";
+import { BRAND_TAGLINE } from "@/lib/site-config";
 
 /**
  * Brand hero — the first screen. h1 is the label name, the tagline carries the
@@ -43,7 +44,7 @@ export function Hero() {
           </h1>
 
           <p className="hero-tagline" data-enter style={{ "--enter-delay": "260ms" } as never}>
-            Stories that <em>stay</em>. Films that inspire.
+            {BRAND_TAGLINE}
           </p>
 
           <p className="hero-description" data-enter style={{ "--enter-delay": "360ms" } as never}>

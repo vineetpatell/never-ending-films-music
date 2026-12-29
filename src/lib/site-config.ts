@@ -33,3 +33,5 @@ export const MUMBAI_MAP_EMBED_URL =
   "https://www.google.com/maps?q=Mumbai%2C+Maharashtra%2C+India&z=11&output=embed";
 export const MUMBAI_MAP_LINK =
   "https://www.google.com/maps/search/?api=1&query=Mumbai%2C+Maharashtra%2C+India";
+export const NEVER_ENDING_FILMS_URL = "https://www.neverendingfilms.in/";
+export const NEVER_ENDING_SERVICES_URL = "https://neverendingservices.com/";

@@ -1,15 +1,16 @@
 import { Link } from "@tanstack/react-router";
-import { ExternalLink, Mail, Phone } from "lucide-react";
-import { MapPin } from "lucide-react";
+import { ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 
 import {
   BRAND_DESCRIPTION,
+  BRAND_TAGLINE,
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
   CONTACT_PHONE_HREF,
   NEVER_ENDING_FILMS_URL,
   NEVER_ENDING_SERVICES_URL,
+  OFFICIAL_ADDRESS,
   WHATSAPP_LINK,
 } from "@/lib/site-config";
 
