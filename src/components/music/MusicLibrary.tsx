@@ -25,11 +25,7 @@ export function MusicLibrary({ className }: MusicLibraryProps) {
     <section className={`relative z-10 ${className ?? ""}`}>
       <div className="space-y-8">
         {releasesWithPlatforms.map(({ release, platforms }) => (
-          <MusicReleaseCard
-            key={release.id}
-            release={release}
-            platforms={platforms}
-          />
+          <MusicReleaseCard key={release.id} release={release} platforms={platforms} />
         ))}
       </div>
     </section>

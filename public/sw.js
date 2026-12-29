@@ -13,14 +13,16 @@
  *  - ARTWORK_CACHE: Release artwork images
  */
 
-const CACHE_NAME = "nef-music-v2";
-const STATIC_CACHE = "nef-music-static-v2";
-const ARTWORK_CACHE = "nef-music-artwork-v2";
+const CACHE_NAME = "nef-music-v3";
+const STATIC_CACHE = "nef-music-static-v3";
+const ARTWORK_CACHE = "nef-music-artwork-v3";
 
 // App shell files to cache on install (must all exist in public/ — addAll
 // rejects the whole install on a single 404, which would break the SW)
 const APP_SHELL_URLS = [
   "/",
+  "/about",
+  "/contact",
   "/manifest.json",
   "/icon-192x192.svg",
   "/icon-512x512.svg",
@@ -30,10 +32,7 @@ const APP_SHELL_URLS = [
 ];
 
 // Official release artwork pre-cached so it is available in the installed PWA.
-const ARTWORK_URLS = [
-  "/naya-saal-naya-bawaal.png",
-  "/shiv-mein-sama-gaya.png",
-];
+const ARTWORK_URLS = ["/naya-saal-naya-bawaal.png", "/shiv-mein-sama-gaya.png"];
 
 // Patterns that should NOT be cached (external streaming, dynamic content)
 const NON_CACHEABLE_PATTERNS = [
@@ -47,24 +46,17 @@ const NON_CACHEABLE_PATTERNS = [
   "music.amazon.in",
 ];
 
-function isNonCacheable(urlString: string): boolean {
-  return NON_CACHEABLE_PATTERNS.some((domain) =>
-    urlString.includes(domain)
-  );
+function isNonCacheable(urlString) {
+  return NON_CACHEABLE_PATTERNS.some((domain) => urlString.includes(domain));
 }
 
 // Install: cache app shell
 self.addEventListener("install", (event) => {
   event.waitUntil(
     Promise.all([
-      caches
-        .open(STATIC_CACHE)
-        .then((cache) => cache.addAll(APP_SHELL_URLS)),
-      caches
-        .open(ARTWORK_CACHE)
-        .then((cache) => cache.addAll(ARTWORK_URLS)),
-    ])
-      .then(() => self.skipWaiting())
+      caches.open(STATIC_CACHE).then((cache) => cache.addAll(APP_SHELL_URLS)),
+      caches.open(ARTWORK_CACHE).then((cache) => cache.addAll(ARTWORK_URLS)),
+    ]).then(() => self.skipWaiting()),
   );
 });
 
@@ -77,10 +69,10 @@ self.addEventListener("activate", (event) => {
         return Promise.all(
           cacheNames
             .filter((name) => name !== STATIC_CACHE && name !== ARTWORK_CACHE)
-            .map((name) => caches.delete(name))
+            .map((name) => caches.delete(name)),
         );
       })
-      .then(() => self.clients.claim())
+      .then(() => self.clients.claim()),
   );
 });
 
@@ -104,12 +96,16 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Navigation requests (HTML) — network first, fallback to cache
+  // Navigation requests (HTML) — network first, fallback to cached route then shell
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request).catch(() => {
-        return caches.match("/") || caches.match("index.html");
-      })
+      fetch(request).catch(async () => {
+        const cachedRoute = await caches.match(request, { ignoreSearch: true });
+        if (cachedRoute) {
+          return cachedRoute;
+        }
+        return (await caches.match("/")) || (await caches.match("index.html"));
+      }),
     );
     return;
   }
@@ -130,14 +126,13 @@ self.addEventListener("fetch", (event) => {
             request.destination === "font")
         ) {
           const responseClone = networkResponse.clone();
-          const cacheName =
-            request.destination === "image" ? ARTWORK_CACHE : STATIC_CACHE;
+          const cacheName = request.destination === "image" ? ARTWORK_CACHE : STATIC_CACHE;
           caches.open(cacheName).then((cache) => {
             cache.put(request, responseClone);
           });
         }
         return networkResponse;
       });
-    })
+    }),
   );
 });

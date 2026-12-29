@@ -5,6 +5,12 @@ type InstallPromptProps = {
   className?: string;
 };
 
+/** The non-standard fields Chrome exposes on beforeinstallprompt events. */
+type BeforeInstallPromptEvent = Event & {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+};
+
 export function InstallPrompt({ className }: InstallPromptProps) {
   const [deferredPrompt, setDeferredPrompt] = useState<Event | null>(null);
   const [isIOS, setIsIOS] = useState(false);
@@ -18,7 +24,7 @@ export function InstallPrompt({ className }: InstallPromptProps) {
 
     const isStandaloneMode =
       window.matchMedia("(display-mode: standalone)").matches ||
-      (window.navigator as any).standalone === true;
+      (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
     setIsStandalone(isStandaloneMode);
 
     if (isStandaloneMode || dismissed) {
@@ -48,7 +54,7 @@ export function InstallPrompt({ className }: InstallPromptProps) {
 
   const handleInstall = async () => {
     if (deferredPrompt && "prompt" in deferredPrompt) {
-      const promptEvent = deferredPrompt as any;
+      const promptEvent = deferredPrompt as BeforeInstallPromptEvent;
       try {
         await promptEvent.prompt();
         const choiceResult = await promptEvent.userChoice;
@@ -73,7 +79,9 @@ export function InstallPrompt({ className }: InstallPromptProps) {
   }
 
   return (
-    <div className={`fixed inset-0 z-50 flex items-end justify-center pb-8 sm:pb-12 pointer-events-none ${className ?? ""}`}>
+    <div
+      className={`fixed inset-0 z-50 flex items-end justify-center pb-8 sm:pb-12 pointer-events-none ${className ?? ""}`}
+    >
       <div className="pointer-events-auto w-full max-w-md mx-4 sm:max-w-lg">
         <div className="bg-[#141519] border border-white/10 rounded-3xl shadow-2xl p-6 sm:p-8 backdrop-blur-md">
           <div className="flex items-start justify-between gap-4">
@@ -83,9 +91,7 @@ export function InstallPrompt({ className }: InstallPromptProps) {
                   <Download className="w-5 h-5 text-[#E14A52]" aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-white text-lg leading-tight">
-                    Install NEF Music
-                  </h3>
+                  <h3 className="font-bold text-white text-lg leading-tight">Install NEF Music</h3>
                   <p className="text-[#A1A1AA] text-sm mt-1">
                     {isIOS
                       ? "Add to Home Screen for the best experience"

@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  mainShivKaShivMereRelease,
-  nayaSaalNayaBawaalRelease,
-} from "@/lib/music-releases";
+import { mainShivKaShivMereRelease, nayaSaalNayaBawaalRelease } from "@/lib/music-releases";
 
 describe("Main Shiv Ka Shiv Mere release details", () => {
   it("uses the official release date", () => {

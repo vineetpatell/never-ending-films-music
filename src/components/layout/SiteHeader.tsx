@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 /**
- * Sticky site header: brand monogram + wordmark, anchor nav, primary CTA.
+ * Sticky site header: brand monogram + wordmark, navigation, primary CTA.
  * Below 960px the nav collapses into a full-screen menu (aria-expanded,
  * Escape-to-close, body scroll lock, focus returned to the toggle).
  */
 
 const NAV_ITEMS = [
-  { href: "#latest", label: "Latest release", index: "01" },
-  { href: "#previous", label: "Previous releases", index: "02" },
-  { href: "#listen", label: "Listen", index: "03" },
+  { label: "Latest release", index: "01", to: "/", hash: "latest" },
+  { label: "Previous releases", index: "02", to: "/", hash: "previous" },
+  { label: "Listen", index: "03", to: "/", hash: "listen" },
+  { label: "About Us", index: "04", to: "/about", page: true },
+  { label: "Contact", index: "05", to: "/contact", page: true },
 ] as const;
 
 export function SiteHeader() {
@@ -19,6 +21,7 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -64,19 +67,29 @@ export function SiteHeader() {
             </span>
           </Link>
 
-          <nav className="header-nav" aria-label="Sections">
-            {NAV_ITEMS.map((item) => (
-              <a key={item.href} className="nav-link" href={item.href}>
-                {item.label}
-              </a>
-            ))}
+          <nav className="header-nav" aria-label="Primary">
+            {NAV_ITEMS.map((item) => {
+              const active = "page" in item && pathname === item.to;
+              return (
+                <Link
+                  key={item.label}
+                  className="nav-link"
+                  to={item.to}
+                  aria-current={active ? "page" : undefined}
+                  data-active={active ? "true" : "false"}
+                  {...("hash" in item ? { hash: item.hash } : {})}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="header-actions">
-            <a className="btn btn-primary" href="#listen">
+            <Link className="btn btn-primary" to="/" hash="listen">
               Listen now
               <ArrowUpRight aria-hidden="true" size={14} />
-            </a>
+            </Link>
             <button
               ref={toggleRef}
               type="button"
@@ -126,23 +139,36 @@ export function SiteHeader() {
           </div>
 
           <ul className="mobile-menu-links">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.href}>
-                <a href={item.href} onClick={() => setMenuOpen(false)}>
-                  <span className="menu-index" aria-hidden="true">
-                    {item.index}
-                  </span>
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const active = "page" in item && pathname === item.to;
+              return (
+                <li key={item.label}>
+                  <Link
+                    to={item.to}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setMenuOpen(false)}
+                    {...("hash" in item ? { hash: item.hash } : {})}
+                  >
+                    <span className="menu-index" aria-hidden="true">
+                      {item.index}
+                    </span>
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
 
           <div className="mobile-menu-foot">
-            <a className="btn btn-primary" href="#listen" onClick={() => setMenuOpen(false)}>
+            <Link
+              className="btn btn-primary"
+              to="/"
+              hash="listen"
+              onClick={() => setMenuOpen(false)}
+            >
               Listen now
               <ArrowUpRight aria-hidden="true" size={14} />
-            </a>
+            </Link>
             <p>Stories that stay. Films that inspire.</p>
           </div>
         </div>

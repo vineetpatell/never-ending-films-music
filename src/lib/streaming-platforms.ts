@@ -1,10 +1,5 @@
 import { AudioLines, Music2, Radio } from "lucide-react";
-import {
-  SiApplemusic,
-  SiSpotify,
-  SiYoutube,
-  SiYoutubemusic,
-} from "react-icons/si";
+import { SiApplemusic, SiSpotify, SiYoutube, SiYoutubemusic } from "react-icons/si";
 import type { IconType } from "react-icons";
 
 export interface StreamingPlatformConfig {
@@ -108,25 +103,19 @@ export const nayaSaalNayaBawaalStreamingPlatforms: StreamingPlatformConfig[] = [
 ];
 
 // Centralized registry keyed by release ID
-export const releaseStreamingConfigs: Record<string, StreamingPlatformConfig[]> =
-  {
-    "main-shiv-ka-shiv-mere": mainShivStreamingPlatforms,
-    "naya-saal-naya-bawaal": nayaSaalNayaBawaalStreamingPlatforms,
-  };
+export const releaseStreamingConfigs: Record<string, StreamingPlatformConfig[]> = {
+  "main-shiv-ka-shiv-mere": mainShivStreamingPlatforms,
+  "naya-saal-naya-bawaal": nayaSaalNayaBawaalStreamingPlatforms,
+};
 
 // Backward-compatible flat export (Main Shiv Ka Shiv Mere)
-export const streamingPlatforms: StreamingPlatformConfig[] =
-  mainShivStreamingPlatforms;
+export const streamingPlatforms: StreamingPlatformConfig[] = mainShivStreamingPlatforms;
 
 export type StreamingPlatform = StreamingPlatformConfig;
 
 // Helper: get platforms for a release, filtered to only those with configured URLs
-export function getConfiguredPlatforms(
-  releaseId: string
-): StreamingPlatformConfig[] {
-  return (releaseStreamingConfigs[releaseId] ?? []).filter(
-    (p) => p.href && p.href.length > 0
-  );
+export function getConfiguredPlatforms(releaseId: string): StreamingPlatformConfig[] {
+  return (releaseStreamingConfigs[releaseId] ?? []).filter((p) => p.href && p.href.length > 0);
 }
 
 // Helper: get all platforms for a release (including unconfigured)

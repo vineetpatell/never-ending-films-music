@@ -55,10 +55,7 @@ export const nayaSaalNayaBawaalRelease: MusicRelease = {
 };
 
 // Ordered collection: latest release first
-export const musicReleases: MusicRelease[] = [
-  nayaSaalNayaBawaalRelease,
-  mainShivKaShivMereRelease,
-];
+export const musicReleases: MusicRelease[] = [nayaSaalNayaBawaalRelease, mainShivKaShivMereRelease];
 
 export function getReleaseById(id: string): MusicRelease | undefined {
   return musicReleases.find((r) => r.id === id);

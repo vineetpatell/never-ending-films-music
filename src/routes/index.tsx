@@ -4,35 +4,22 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Hero } from "@/components/layout/Hero";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MusicReleaseCard } from "@/components/music/MusicReleaseCard";
-import {
-  mainShivKaShivMereRelease,
-  nayaSaalNayaBawaalRelease,
-} from "@/lib/music-releases";
+import { mainShivKaShivMereRelease, nayaSaalNayaBawaalRelease } from "@/lib/music-releases";
 import {
   mainShivStreamingPlatforms,
   nayaSaalNayaBawaalStreamingPlatforms,
 } from "@/lib/streaming-platforms";
+import { pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   component: Index,
-  head: () => ({
-    meta: [
-      { title: "Never Ending Films — Stories that stay" },
-      {
-        name: "description",
-        content:
-          "Discover the latest music release from Never Ending Films and listen on your favourite platform.",
-      },
-      { property: "og:title", content: "Never Ending Films — Stories that stay" },
-      {
-        property: "og:description",
-        content:
-          "Discover the latest music release from Never Ending Films and listen on your favourite platform.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageSeo({
+      title: "Never Ending Films | Music, Films & Stories",
+      description:
+        "Stories that stay. Films that inspire. Discover music, films and releases from Never Ending Films.",
+      path: "/",
+    }),
 });
 
 function SectionHead({

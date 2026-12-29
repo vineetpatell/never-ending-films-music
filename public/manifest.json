@@ -43,9 +43,7 @@
       "short_name": "Latest",
       "description": "Naya Saal Naya Bawaal - New Year Party Anthem 2026",
       "url": "/#latest",
-      "icons": [
-        { "src": "/icon-192x192.svg", "sizes": "192x192", "type": "image/svg+xml" }
-      ]
+      "icons": [{ "src": "/icon-192x192.svg", "sizes": "192x192", "type": "image/svg+xml" }]
     }
   ]
 }

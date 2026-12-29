@@ -31,7 +31,12 @@ export function Hero() {
             Film · Music · Stories
           </p>
 
-          <h1 className="hero-title" id="hero-title" data-enter style={{ "--enter-delay": "140ms" } as never}>
+          <h1
+            className="hero-title"
+            id="hero-title"
+            data-enter
+            style={{ "--enter-delay": "140ms" } as never}
+          >
             Never Ending
             <br />
             Films
@@ -42,8 +47,8 @@ export function Hero() {
           </p>
 
           <p className="hero-description" data-enter style={{ "--enter-delay": "360ms" } as never}>
-            A home for the films and music of Never Ending Films — every release, every
-            credit, and everywhere you can listen.
+            A home for the films and music of Never Ending Films — every release, every credit, and
+            everywhere you can listen.
           </p>
 
           <div className="hero-actions" data-enter style={{ "--enter-delay": "460ms" } as never}>

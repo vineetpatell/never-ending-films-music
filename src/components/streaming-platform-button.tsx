@@ -11,9 +11,7 @@ type StreamingPlatformButtonProps = {
  * StreamingPlatformButtons; the accessible name stays exactly the platform
  * name (asserted by src/test/streaming-platforms.test.tsx).
  */
-export default function StreamingPlatformButton({
-  platform,
-}: StreamingPlatformButtonProps) {
+export default function StreamingPlatformButton({ platform }: StreamingPlatformButtonProps) {
   const Icon = platform.icon;
 
   return (
