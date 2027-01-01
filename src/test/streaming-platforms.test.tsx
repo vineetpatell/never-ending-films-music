@@ -5,6 +5,7 @@ import StreamingPlatformButton from "@/components/streaming-platform-button";
 import {
   nayaSaalNayaBawaalStreamingPlatforms,
   streamingPlatforms,
+  udjaBekhabarStreamingPlatforms,
 } from "@/lib/streaming-platforms";
 import { StreamingPlatformButtons } from "@/components/music/StreamingPlatformButtons";
 
@@ -74,5 +75,34 @@ describe("Naya Saal Naya Bawaal streaming links", () => {
     }
 
     expect(screen.getAllByText("Coming Soon")).toHaveLength(2);
+  });
+});
+
+describe("Udja Bekhabar streaming links", () => {
+  it("uses the six official platform destinations in order", () => {
+    expect(udjaBekhabarStreamingPlatforms.map(({ name, href }) => [name, href])).toEqual([
+      ["YouTube", "https://youtu.be/Doz6pVFb2Eo?si=wAWDUqjaGlnM7ptv"],
+      ["YouTube Music", "https://music.youtube.com/watch?v=Doz6pVFb2Eo"],
+      ["Spotify", "https://open.spotify.com/track/4zTmYhhNPGwjL2tCt7QlHi?si=a01d04eed33c4ba4"],
+      ["Apple Music", "https://music.apple.com/us/song/udja-bekhabar/1877835440"],
+      [
+        "Amazon Music",
+        "https://music.amazon.in/albums/B0GP8XPG4G?ref=dm_sh_dWI3BEe6n9tNOQtVv6KQtTFy1",
+      ],
+      ["Audiomack", "https://audiomack.com/nimish-shah/song/udja-bekhabar-4076954"],
+    ]);
+  });
+
+  it("renders all six as active safe links with no Coming Soon state", () => {
+    render(<StreamingPlatformButtons platforms={udjaBekhabarStreamingPlatforms} />);
+
+    for (const platform of udjaBekhabarStreamingPlatforms) {
+      const link = screen.getByRole("link", { name: platform.name });
+      expect(link).toHaveAttribute("href", platform.href);
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    }
+
+    expect(screen.queryByText("Coming Soon")).toBeNull();
   });
 });

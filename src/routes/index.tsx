@@ -4,10 +4,15 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Hero } from "@/components/layout/Hero";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MusicReleaseCard } from "@/components/music/MusicReleaseCard";
-import { mainShivKaShivMereRelease, nayaSaalNayaBawaalRelease } from "@/lib/music-releases";
+import {
+  mainShivKaShivMereRelease,
+  nayaSaalNayaBawaalRelease,
+  udjaBekhabarRelease,
+} from "@/lib/music-releases";
 import {
   mainShivStreamingPlatforms,
   nayaSaalNayaBawaalStreamingPlatforms,
+  udjaBekhabarStreamingPlatforms,
 } from "@/lib/streaming-platforms";
 import { pageSeo } from "@/lib/seo";
 
@@ -81,6 +86,10 @@ function Index() {
           <MusicReleaseCard
             release={mainShivKaShivMereRelease}
             platforms={mainShivStreamingPlatforms}
+          />
+          <MusicReleaseCard
+            release={udjaBekhabarRelease}
+            platforms={udjaBekhabarStreamingPlatforms}
           />
         </section>
       </main>

@@ -24,7 +24,7 @@ export const mainShivKaShivMereRelease: MusicRelease = {
   title: "Main Shiv Ka Shiv Mere",
   subtitle: "Previous Release",
   releaseDate: "15 December 2026",
-  label: "℗ Never Ending Films",
+  label: "© Never Ending Films",
   artwork: "/shiv-mein-sama-gaya.png",
   credits: [
     { role: "Artists", names: ["Karan Patel", "Vineet Patel"] },
@@ -42,7 +42,7 @@ export const nayaSaalNayaBawaalRelease: MusicRelease = {
   title: "Naya Saal Naya Bawaal",
   subtitle: "New Year Party Anthem 2026",
   releaseDate: "25 December 2026",
-  label: "℗ 2026 Never Ending Films",
+  label: "© 2026 Never Ending Films",
   artwork: "/naya-saal-naya-bawaal.png",
   credits: [
     { role: "Artists", names: ["Karan Patel", "Vineet Patel"] },
@@ -54,8 +54,30 @@ export const nayaSaalNayaBawaalRelease: MusicRelease = {
   featured: true,
 };
 
+// New release — Udja Bekhabar
+export const udjaBekhabarRelease: MusicRelease = {
+  id: "udja-bekhabar",
+  title: "Udja Bekhabar",
+  subtitle: "Previous Release",
+  releaseDate: "4 March 2026",
+  label: "© Never Ending Films",
+  artwork: "/udja-bekhabar.jpg",
+  credits: [
+    { role: "SINGER", names: ["Vidya Gopal"] },
+    { role: "LYRICS", names: ["Karan Patel"] },
+    { role: "COMPOSER", names: ["Nimish Shah"] },
+    { role: "RELEASE DATE", names: ["4 March 2026"] },
+    { role: "PRESENTED BY", names: ["Never Ending Films"] },
+  ],
+  featured: false,
+};
+
 // Ordered collection: latest release first
-export const musicReleases: MusicRelease[] = [nayaSaalNayaBawaalRelease, mainShivKaShivMereRelease];
+export const musicReleases: MusicRelease[] = [
+  nayaSaalNayaBawaalRelease,
+  mainShivKaShivMereRelease,
+  udjaBekhabarRelease,
+];
 
 export function getReleaseById(id: string): MusicRelease | undefined {
   return musicReleases.find((r) => r.id === id);

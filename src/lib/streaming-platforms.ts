@@ -1,5 +1,5 @@
 import { AudioLines, Music2, Radio } from "lucide-react";
-import { SiApplemusic, SiSpotify, SiYoutube, SiYoutubemusic } from "react-icons/si";
+import { SiApplemusic, SiAudiomack, SiSpotify, SiYoutube, SiYoutubemusic } from "react-icons/si";
 import type { IconType } from "react-icons";
 
 export interface StreamingPlatformConfig {
@@ -102,10 +102,51 @@ export const nayaSaalNayaBawaalStreamingPlatforms: StreamingPlatformConfig[] = [
   },
 ];
 
+// Udja Bekhabar — live streaming URLs
+export const udjaBekhabarStreamingPlatforms: StreamingPlatformConfig[] = [
+  {
+    id: "youtube",
+    name: "YouTube",
+    href: "https://youtu.be/Doz6pVFb2Eo?si=wAWDUqjaGlnM7ptv",
+    icon: SiYoutube,
+  },
+  {
+    id: "youtube-music",
+    name: "YouTube Music",
+    href: "https://music.youtube.com/watch?v=Doz6pVFb2Eo",
+    icon: SiYoutubemusic,
+  },
+  {
+    id: "spotify",
+    name: "Spotify",
+    href: "https://open.spotify.com/track/4zTmYhhNPGwjL2tCt7QlHi?si=a01d04eed33c4ba4",
+    icon: SiSpotify,
+  },
+  {
+    id: "apple-music",
+    name: "Apple Music",
+    href: "https://music.apple.com/us/song/udja-bekhabar/1877835440",
+    icon: SiApplemusic,
+  },
+  {
+    id: "amazon-music",
+    name: "Amazon Music",
+    href: "https://music.amazon.in/albums/B0GP8XPG4G?ref=dm_sh_dWI3BEe6n9tNOQtVv6KQtTFy1",
+    icon: Radio,
+  },
+  {
+    id: "audiomack",
+    name: "Audiomack",
+    href: "https://audiomack.com/nimish-shah/song/udja-bekhabar-4076954",
+    icon: SiAudiomack,
+  },
+];
+
 // Centralized registry keyed by release ID
 export const releaseStreamingConfigs: Record<string, StreamingPlatformConfig[]> = {
   "main-shiv-ka-shiv-mere": mainShivStreamingPlatforms,
   "naya-saal-naya-bawaal": nayaSaalNayaBawaalStreamingPlatforms,
+  "udja-bekhabar": udjaBekhabarStreamingPlatforms,
 };
 
 // Backward-compatible flat export (Main Shiv Ka Shiv Mere)
